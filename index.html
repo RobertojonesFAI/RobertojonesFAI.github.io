@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roberto Jones</title>
+  <meta name="description" content="Roberto Jones builds machine learning models of wind, convection and fire weather over complex terrain, and tests them against field observations.">
+  <meta property="og:title" content="Roberto Jones">
+  <meta property="og:description" content="Machine learning for wind, convection and fire weather over complex terrain.">
+  <meta property="og:image" content="assets/wind-king-mountain.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#research">Skip to research</a>
+
+  <nav class="navbar" aria-label="Main">
+    <div class="navbar-inner">
+      <a class="brand" href="#top">Roberto Jones</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+        <span class="sr">Menu</span>
+        <span class="bars" aria-hidden="true"></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#research">Research</a></li>
+        <li><a href="#forecasts">Forecasts</a></li>
+        <li><a href="#talks">Talks</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="cv.pdf">CV</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <canvas class="hero-terrain" aria-hidden="true"></canvas>
+    <canvas class="hero-flow" aria-hidden="true"></canvas>
+    <div class="hero-inner">
+      <div class="hero-text">
+        <h1>Roberto Jones</h1>
+        <p class="tagline">Wind, convection and fire weather over mountains</p>
+        <p class="lede">I build machine learning models of how air moves over complex terrain, and test them against what the atmosphere actually did.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#research">See my research</a>
+          <a class="btn btn-outline" href="cv.pdf">Download CV</a>
+        </div>
+        <p class="hero-caption">The drawing shows wind around an isolated dome, like Big Southern Butte in Idaho. Streaks turn <span class="reversed">orange</span> where the flow reverses in the lee.</p>
+      </div>
+    </div>
+    <a class="scroll-cue" href="#numbers" aria-label="Scroll to the next section"></a>
+  </header>
+
+  <section class="numbers" id="numbers" aria-label="Research in numbers">
+    <div class="container numbers-grid">
+      <div class="stat"><span class="stat-value">35,000</span><span class="stat-label">terrain-wind CFD simulations</span></div>
+      <div class="stat"><span class="stat-value">62×</span><span class="stat-label">faster than WindNinja in a field test</span></div>
+      <div class="stat"><span class="stat-value">23%</span><span class="stat-label">lower wind error on the lee side</span></div>
+      <div class="stat"><span class="stat-value">3.0 M</span><span class="stat-label">thermals measured from flight tracks</span></div>
+    </div>
+  </section>
+
+  <main>
+    <section class="section" id="research">
+      <div class="container">
+        <header class="section-head">
+          <h2>Research</h2>
+          <p>Most of my work is about the wind near the ground in mountains: where it speeds up, where it separates into rotors, and how well our models know it.</p>
+        </header>
+
+        <article class="feature">
+          <figure class="feature-figure">
+            <img src="assets/wind-king-mountain.jpg" width="540" height="522" loading="lazy" alt="Map of predicted near-surface wind around King Mountain, Idaho, with wind from the west. Strong speed-up along the ridge crests and hatched zones of reversed flow on the lee slopes.">
+            <figcaption>Predicted 10 m wind around King Mountain, Idaho, for wind from the west. Red is speed-up, blue is slowdown, hatched areas are reversed flow.</figcaption>
+          </figure>
+          <div class="feature-text">
+            <span class="kicker">Independent research, 2025 to present</span>
+            <h3>Fast wind fields over mountains</h3>
+            <p>Solving the flow equations over a mountain range takes hours. I built a pipeline that has run about 35,000 OpenFOAM simulations over terrain sampled from every continent on Boise State's Borah cluster, and trained a U-Net with a transformer bottleneck to reproduce them: speed-up over crests, rotors and wind shadow in the lee, and vertical wind, for a 133 × 138 km region in about a minute per wind direction.</p>
+            <p>I tested it at Big Southern Butte, Idaho, a site held out entirely from training. Against 56 field anemometers it ran 62 times faster than WindNinja and cut wind error on the lee side by 23%, where a mass-conserving model cannot represent separated flow. The next version adds atmospheric stability, for foehn winds and mountain waves.</p>
+            <div class="card-actions">
+              <a class="btn-flat" href="https://github.com/RobertojonesFAI/wind_surrogator">Code</a>
+              <a class="btn-flat" href="https://github.com/RobertojonesFAI/wind_surrogator/blob/main/docs/benchmark-windninja.md">Field benchmark</a>
+            </div>
+          </div>
+        </article>
+
+        <div class="gallery">
+          <figure>
+            <img src="assets/wind-king-mountain-rotors.jpg" width="540" height="522" loading="lazy" alt="Predicted rotor zones around King Mountain, Idaho, for wind from the west, covering 8.4 percent of the area.">
+            <figcaption>King Mountain, Idaho</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/wind-annecy-rotors.jpg" width="540" height="522" loading="lazy" alt="Predicted rotor zones around Annecy, France, for wind from the west, covering 19.7 percent of the area.">
+            <figcaption>Annecy, France</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/wind-valle-de-bravo-rotors.jpg" width="540" height="522" loading="lazy" alt="Predicted rotor zones around Valle de Bravo, Mexico, for wind from the west.">
+            <figcaption>Valle de Bravo, Mexico</figcaption>
+          </figure>
+        </div>
+        <p class="gallery-note">Rotors predicted by the same model for wind from the west, shaded by how high above the ground the flow is reversed.</p>
+
+        <div class="cards">
+          <article class="card">
+            <img class="card-image" src="assets/flights-world.jpg" width="1400" height="573" loading="lazy" alt="World map with 291 flying sites marked, most of them in Europe, South America and the western United States.">
+            <div class="card-body">
+              <span class="kicker">CS 457 Artificial Intelligence, Fall 2026</span>
+              <h3>Flight tracks as weather observations</h3>
+              <p>I turned 152,930 GPS tracks from soaring competitions at 291 sites into 3.0 million thermals: direct measurements of convection and wind in the boundary layer that no weather station makes.</p>
+              <p>ERA5's boundary-layer height follows the observed thermal ceiling from day to day (r = 0.64 across 136 sites). Seven of nine operational models match the observed wind better than ERA5, yet none improves on its boundary-layer depth.</p>
+            </div>
+            <div class="card-actions">
+              <a class="btn-flat" href="https://github.com/RobertojonesFAI/Pre-task-analyzer">Code</a>
+              <a class="btn-flat" href="https://pta.xcmeteo.com">Live demo</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <img class="card-image" src="assets/fires-map.jpg" width="1200" height="968" loading="lazy" alt="Map of the western United States with the study fires marked and colored by region.">
+            <div class="card-body">
+              <span class="kicker">CS 497 Computer Vision, Fall 2026, with A. Bui and S. Vargas</span>
+              <h3>Vegetation recovery in burn scars</h3>
+              <p>How fast vegetation grows back controls how quickly debris-flow risk fades after a fire. We built a dataset of 51 fires across five western regions from Harmonized Landsat Sentinel-2 imagery and adapted the Prithvi-EO-2.0 foundation model to forecast the Normalized Burn Ratio 12 months ahead.</p>
+              <p>It cuts squared error by more than half compared with assuming no change, and ties a gradient-boosting baseline.</p>
+            </div>
+            <div class="card-actions">
+              <a class="btn-flat" href="https://github.com/RobertojonesFAI/Post_Wildfire_Vegetation">Code</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <svg class="card-image card-art" viewBox="0 0 400 220" role="img" aria-labelledby="basins-title">
+              <title id="basins-title">Sketch of four drainage basins below a burn scar, each scored as a hit, a miss or a false alarm.</title>
+              <rect width="400" height="220" class="art-ground"/>
+              <path class="art-burn" d="M30 70 C80 30 160 22 210 26 C270 30 340 40 372 70 C350 92 300 100 250 98 C190 96 110 100 30 70Z"/>
+              <path class="art-basin hit" d="M48 58 C70 48 96 46 116 52 L112 112 C108 140 102 160 92 176 C80 158 70 132 62 108 Z"/>
+              <path class="art-basin miss" d="M120 50 C146 44 172 42 196 46 L190 110 C184 138 176 158 166 180 C152 156 142 130 134 106 Z"/>
+              <path class="art-basin hit" d="M202 46 C228 42 256 44 280 50 L272 108 C264 136 254 158 244 178 C232 154 222 128 214 104 Z"/>
+              <path class="art-basin false" d="M286 52 C310 56 334 62 352 72 L338 112 C328 136 316 156 306 172 C298 150 292 126 288 102 Z"/>
+              <path class="art-channel" d="M84 70 C90 110 92 150 92 176 M160 64 C162 110 164 150 166 180 M242 62 C244 110 246 150 244 178 M318 76 C314 112 310 146 306 172"/>
+              <g class="art-labels">
+                <text x="92" y="200">hit</text>
+                <text x="166" y="204">miss</text>
+                <text x="244" y="200">hit</text>
+                <text x="306" y="196">false alarm</text>
+              </g>
+            </svg>
+            <div class="card-body">
+              <span class="kicker">R-CON 2026 Wildfire Resilience Challenge</span>
+              <h3>Checking post-fire debris-flow forecasts</h3>
+              <p>After a fire, the USGS predicts the chance of a debris flow in each drainage basin, but nothing records whether it happened. As technical co-lead of Afterburn Watch, I built the pipeline that classifies Sentinel-2 and Landsat images taken after a storm, scores each prediction as a hit, a miss or a false alarm, and recalibrates the USGS model only when the update holds up on fires it has not seen.</p>
+              <p>With a team from Boise State and Idaho State, advised by Keith Weber and Dr. Ashley Bosa. First real test: the 2024 Wapiti Fire, Idaho.</p>
+            </div>
+            <div class="card-actions">
+              <a class="btn-flat" href="https://github.com/RobertojonesFAI/AfterburnWatch">Code</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="forecasts">
+      <div class="container">
+        <header class="section-head">
+          <h2>Forecasts</h2>
+          <p>I also run forecasts every day, which keeps me honest about how models behave over real mountains.</p>
+        </header>
+        <div class="cards cards-2">
+          <article class="card">
+            <div class="card-body">
+              <h3>Hour-by-hour mountain forecasts</h3>
+              <p>An automated pipeline samples NOAA and Environment Canada models every 15 minutes and ECMWF every hour for mountain sites in Idaho and central Mexico. It publishes thermal strength, boundary-layer top, cloud base and wind at each height, with a Skew-T sounding explained in plain words for each hour and a map of how much sun reaches each slope.</p>
+            </div>
+            <div class="card-actions">
+              <a class="btn-flat" href="https://github.com/RobertojonesFAI/ParaglidingMeteograms">Code</a>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-body">
+              <h3>Event forecaster</h3>
+              <p>Since 2023 I have been the weather forecaster for international flying competitions in Mexico, including the Monarca Open in Valle de Bravo. Each morning I brief organizers from model soundings, synoptic charts and terrain effects, and each evening I check the forecast against what the day actually did.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="talks">
+      <div class="container">
+        <header class="section-head">
+          <h2>Talks and awards</h2>
+        </header>
+        <ol class="timeline">
+          <li>
+            <span class="when">Oct 2026</span>
+            <p><strong>Talk:</strong> Afterburn Watch, scoring and recalibrating post-fire debris-flow predictions with satellite imagery. R-CON 2026 Wildfire Resilience Challenge Showcase, Boise. With T. Jenks and M. Ashrafuzzaman.</p>
+          </li>
+          <li>
+            <span class="when">2026</span>
+            <p>First place, Hackfort Tech Challenge, and first place, Boise Pitch Night, with Thermatics.</p>
+          </li>
+          <li>
+            <span class="when">2026</span>
+            <p>Third place, Idaho Entrepreneur Challenge, with Thermatics.</p>
+          </li>
+          <li>
+            <span class="when">Fall 2025</span>
+            <p>Dean's List with High Honors, Boise State University.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="about">
+      <div class="container about">
+        <img class="portrait" src="assets/roberto.jpg" width="600" height="599" loading="lazy" alt="Portrait of Roberto Jones">
+        <h2>About me</h2>
+        <div class="about-text">
+          <p>I am a computer science student with an emphasis in machine learning at Boise State University, graduating in May 2027. I grew up on Mexico's Caribbean coast and now live in Boise, Idaho. Much of my feel for wind comes from years on the water and in the air, first as a kitesurfing instructor and then as a pilot.</p>
+          <p>I co-founded Thermatics, which builds weather models for autonomous soaring aircraft. I speak English and Spanish.</p>
+        </div>
+        <h3 class="tags-title">Research interests</h3>
+        <ul class="tags">
+          <li>Terrain-driven winds</li>
+          <li>Downslope windstorms</li>
+          <li>Foehn and mountain waves</li>
+          <li>Boundary-layer convection</li>
+          <li>Fire weather</li>
+          <li>ML surrogates of CFD</li>
+          <li>Forecast verification</li>
+        </ul>
+        <h3 class="tags-title">Tools</h3>
+        <ul class="tags tags-quiet">
+          <li>Python</li>
+          <li>PyTorch</li>
+          <li>OpenFOAM</li>
+          <li>Slurm HPC</li>
+          <li>ERA5</li>
+          <li>HRRR</li>
+          <li>ECMWF</li>
+          <li>Earth Engine</li>
+          <li>Sentinel-2 and Landsat</li>
+          <li>scikit-learn</li>
+          <li>TypeScript</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>Roberto Jones, Boise, Idaho</p>
+      <ul class="footer-links">
+        <li><a href="https://github.com/RobertojonesFAI">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/roberto-jones-35866621b">LinkedIn</a></li>
+        <li><a href="cv.pdf">CV</a></li>
+        <li><a href="#top">Back to top</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="flow.js" defer></script>
+  <script src="site.js" defer></script>
+</body>
+</html>
